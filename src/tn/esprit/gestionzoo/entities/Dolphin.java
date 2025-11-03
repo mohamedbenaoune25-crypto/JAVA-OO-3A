@@ -3,17 +3,16 @@ package tn.esprit.gestionzoo.entities;
 public class Dolphin extends Aquatic {
     private float swimmingSpeed;
 
-    public Dolphin(String family, String name, int age, boolean isMammal, String habitat, float swimmingSpeed) {
+    public Dolphin(String family, String name, int age, boolean isMammal, String habitat, float swimmingSpeed) throws InvalidAgeException {
         super(family, name, age, isMammal, habitat);
         setSwimmingSpeed(swimmingSpeed);
     }
 
-    public Dolphin() {
+    public Dolphin() throws InvalidAgeException {
         super();
         this.swimmingSpeed = 0.0f;
     }
 
-    // Instruction 28 : Implémentation de swim()
     @Override
     public void swim() {
         System.out.println("Le dauphin " + getName() + " nage rapidement à " + swimmingSpeed + " km/h");

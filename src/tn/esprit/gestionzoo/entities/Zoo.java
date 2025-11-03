@@ -7,7 +7,6 @@ public class Zoo {
     private Animal[] animals;
     private int animalCount;
 
-    // Instruction 25 : Tableau aquaticAnimals
     private Aquatic[] aquaticAnimals;
     private int aquaticAnimalCount;
 
@@ -18,7 +17,6 @@ public class Zoo {
         this.animals = new Animal[nbrCages];
         this.animalCount = 0;
 
-        // Instruction 25 : Initialisation du tableau aquaticAnimals (10 places)
         this.aquaticAnimals = new Aquatic[10];
         this.aquaticAnimalCount = 0;
     }
@@ -58,25 +56,26 @@ public class Zoo {
         this.city = city;
     }
 
-    // Méthode addAnimal existante
-    public boolean addAnimal(Animal animal) {
-        if (isZooFull()) {
-            System.out.println("Le zoo " + getName() + " est plein! Impossible d'ajouter " + animal.getName());
-            return false;
+    // Instruction 32-33 : Modification de addAnimal avec exception
+    public void addAnimal(Animal animal) throws ZooFullException {
+        // Instruction 32 : Enlever la vérification de doublon et de capacité
+        // Instruction 33 : Vérifier si le zoo est plein et lever une exception
+        if (animalCount >= nbrCages) {
+            throw new ZooFullException();
         }
 
+        // Vérifier si l'animal existe déjà
         if (searchAnimal(animal) != -1) {
             System.out.println("L'animal " + animal.getName() + " existe déjà dans le zoo!");
-            return false;
+            return;
         }
 
         animals[animalCount] = animal;
         animalCount++;
         System.out.println("Animal " + animal.getName() + " ajouté avec succès!");
-        return true;
     }
 
-    // Instruction 26 : Méthode addAquaticAnimal
+    // Méthode addAquaticAnimal existante
     public void addAquaticAnimal(Aquatic aquatic) {
         if (aquaticAnimalCount < aquaticAnimals.length) {
             aquaticAnimals[aquaticAnimalCount] = aquatic;
@@ -87,7 +86,7 @@ public class Zoo {
         }
     }
 
-    // Instruction 27 : Méthode pour faire nager tous les animaux aquatiques
+    // Méthode pour faire nager tous les animaux aquatiques
     public void makeAllAquaticsSwim() {
         System.out.println("\n=== Tous les animaux aquatiques nagent ===");
         for (int i = 0; i < aquaticAnimalCount; i++) {
@@ -95,7 +94,7 @@ public class Zoo {
         }
     }
 
-    // Instruction 29 : Méthode maxPenguinSwimmingDepth
+    // Méthode maxPenguinSwimmingDepth
     public float maxPenguinSwimmingDepth() {
         float maxDepth = 0.0f;
         for (int i = 0; i < aquaticAnimalCount; i++) {
@@ -109,7 +108,7 @@ public class Zoo {
         return maxDepth;
     }
 
-    // Instruction 30 : Méthode displayNumberOfAquaticsByType
+    // Méthode displayNumberOfAquaticsByType
     public void displayNumberOfAquaticsByType() {
         int dolphinCount = 0;
         int penguinCount = 0;
@@ -132,7 +131,7 @@ public class Zoo {
         System.out.println("Total animaux aquatiques: " + aquaticAnimalCount);
     }
 
-    // Méthodes existantes
+    // Méthodes d'affichage
     public void displayZoo() {
         System.out.println("Nom du zoo: " + getName());
         System.out.println("Ville: " + getCity());

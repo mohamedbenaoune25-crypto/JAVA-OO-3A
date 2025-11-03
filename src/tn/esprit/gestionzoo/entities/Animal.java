@@ -1,14 +1,13 @@
 package tn.esprit.gestionzoo.entities;
 
 public class Animal {
-    // Attributs privés
     private String family;
     private String name;
     private int age;
     private boolean isMammal;
 
-    // Constructeur avec validation
-    public Animal(String family, String name, int age, boolean isMammal) {
+    // Constructeur avec validation et exception
+    public Animal(String family, String name, int age, boolean isMammal) throws InvalidAgeException {
         this.family = family;
         this.name = name;
         setAge(age); // Utiliser le setter pour la validation
@@ -41,13 +40,12 @@ public class Animal {
         this.name = name;
     }
 
-    public void setAge(int age) {
-        // Validation : âge ne peut pas être négatif
+    public void setAge(int age) throws InvalidAgeException {
+        // Instruction 34 : Validation avec exception
         if (age >= 0) {
             this.age = age;
         } else {
-            System.out.println("Erreur : L'âge ne peut pas être négatif!");
-            this.age = 0; // Valeur par défaut
+            throw new InvalidAgeException(age);
         }
     }
 

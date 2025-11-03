@@ -3,12 +3,12 @@ package tn.esprit.gestionzoo.entities;
 public class Terrestrial extends Animal {
     private int nbrLegs;
 
-    public Terrestrial(String family, String name, int age, boolean isMammal, int nbrLegs) {
+    public Terrestrial(String family, String name, int age, boolean isMammal, int nbrLegs) throws InvalidAgeException {
         super(family, name, age, isMammal);
         setNbrLegs(nbrLegs);
     }
 
-    public Terrestrial() {
+    public Terrestrial() throws InvalidAgeException {
         super("", "", 0, false);
         this.nbrLegs = 0;
     }
