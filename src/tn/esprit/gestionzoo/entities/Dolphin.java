@@ -18,6 +18,16 @@ public class Dolphin extends Aquatic {
         System.out.println("Le dauphin " + getName() + " nage rapidement à " + swimmingSpeed + " km/h");
     }
 
+    // Redéfinition de eatMeat pour le dauphin
+    @Override
+    public void eatMeat(Food meat) {
+        if (meat == Food.MEAT) {
+            System.out.println("Le dauphin " + getName() + " chasse et mange du poisson à " + swimmingSpeed + " km/h!");
+        } else {
+            System.out.println("Le dauphin " + getName() + " est carnivore et ne mange que de la viande!");
+        }
+    }
+
     public float getSwimmingSpeed() {
         return swimmingSpeed;
     }

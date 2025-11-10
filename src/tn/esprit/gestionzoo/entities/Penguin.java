@@ -18,6 +18,16 @@ public class Penguin extends Aquatic {
         System.out.println("Le pingouin " + getName() + " plonge jusqu'à " + swimmingDepth + " mètres de profondeur");
     }
 
+    // Redéfinition de eatMeat pour le pingouin
+    @Override
+    public void eatMeat(Food meat) {
+        if (meat == Food.MEAT) {
+            System.out.println("Le pingouin " + getName() + " pêche et mange du poisson à " + swimmingDepth + " m de profondeur!");
+        } else {
+            System.out.println("Le pingouin " + getName() + " est carnivore et ne mange que de la viande!");
+        }
+    }
+
     public float getSwimmingDepth() {
         return swimmingDepth;
     }
