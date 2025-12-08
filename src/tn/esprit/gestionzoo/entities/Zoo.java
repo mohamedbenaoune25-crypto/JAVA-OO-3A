@@ -1,24 +1,28 @@
 package tn.esprit.gestionzoo.entities;
 
+// Importation nécessaire pour les animaux (bien que dans le même package, c'est une bonne pratique)
+// import tn.esprit.gestionzoo.entities.Animal;
+
 public class Zoo {
 
-    // Constante statique pour la taille maximale du tableau d'animaux (25 - Instruction 60)
+    // Constante statique pour la taille maximale du tableau d'animaux (25 - Instruction 14)
     public static final int MAX_ANIMALS = 25;
 
     // Attributs privés (Encapsulation - Instruction 18)
+    // Le tableau 'animals' est de type Animal[], capable de contenir toutes les sous-classes (Terrestrial, Aquatic, etc.)
     private Animal[] animals = new Animal[MAX_ANIMALS];
     private String name;
     private String city;
 
-    // nbrCages est final (constante) et doit être initialisé dans le constructeur (Instruction 59)
+    // nbrCages est final (Instruction 14)
     final private int nbrCages;
 
-    // Compteur d'animaux (Instruction 44)
+    // Compteur d'animaux (Instruction 10)
     private int animalCount = 0;
 
     // Constructeur Paramétré (Instruction 6 & 14)
     public Zoo(String name, String city, int nbrCages) {
-        // Utilisation du setter pour la validation du nom
+        // Utilisation du setter pour la validation du nom (Instruction 18)
         this.setName(name);
         this.city = city;
         // Initialisation de la constante final
@@ -32,7 +36,7 @@ public class Zoo {
         this.nbrCages = 5;
     }
 
-    // --- Méthodes de Gestion (Instructions 10, 11, 13, 15, 16) ---
+    // --- Méthodes de Gestion (Instructions 10, 11, 13, 15, 16, 17) ---
 
     // Instruction 15 : Vérifie si le zoo est plein
     public boolean isZooFull() {
@@ -43,7 +47,7 @@ public class Zoo {
     public void displayAnimals() {
         System.out.println("Animaux du zoo " + name + ":");
         for (int i = 0; i < animalCount; i++) {
-            // Utilise la méthode toString() de l'objet Animal
+            // Utilise la méthode toString() de l'objet Animal/sous-classe
             System.out.println((i + 1) + ". " + animals[i]);
         }
     }
@@ -51,7 +55,7 @@ public class Zoo {
     // Instruction 11 : Cherche un animal par son nom
     public int searchAnimal(Animal animal) {
         for (int i = 0; i < animalCount; i++) {
-            // Comparaison des noms (logique demandée)
+            // Comparaison des noms des animaux (Instruction 11)
             if (animals[i].getName().equals(animal.getName())) {
                 return i; // trouvé
             }
@@ -92,7 +96,7 @@ public class Zoo {
             animals[i] = animals[i + 1];
         }
 
-        // Mettre la dernière case (maintenant la case nbrAnimals - 1) à null
+        // Mettre la dernière case à null
         animals[animalCount - 1] = null;
 
         animalCount--;
